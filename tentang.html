@@ -11,6 +11,9 @@
 	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 		rel="stylesheet">
 	<link rel="stylesheet" href="css/style.css">
+	<script>
+		(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
+	</script>
 </head>
 
 <body>
@@ -25,6 +28,15 @@
 				<a href="cara-kerja.html">Cara Kerja</a>
 				<a href="tentang.html">Tentang Kami</a>
 			</nav>
+			<button type="button" class="btn-theme" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ubah tema">
+				<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+				<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+				</svg>
+			</button>
 			<!-- Tombol kanan: tamu melihat Masuk/Daftar, pengguna login melihat Profil/Keluar (diatur js/navbar.js) -->
 			<div class="auth" id="nav-tamu">
 				<a class="btn tl" href="masuk.html">Masuk</a>
@@ -57,6 +69,16 @@
 				<a href="cara-kerja.html">Cara Kerja</a>
 				<a href="tentang.html">Tentang Kami</a>
 			</nav>
+			<button type="button" class="btn-theme-mobile" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
+				<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+				<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+				</svg>
+				<span data-theme-label>Mode Gelap</span>
+			</button>
 			<div class="mobile-nav-auth" id="mobile-nav-tamu">
 				<a class="btn tl" href="masuk.html">Masuk</a>
 				<a class="btn or" href="daftar.html">Daftar</a>
@@ -147,26 +169,15 @@
 				<h2>Peran dalam tim</h2>
 				<div class="tg">
 					<div class="tm" style="text-align:center">
-						<div class="av" style="--c:#2DB7AD">&lt;/&gt;</div><b>Pengembang</b>
+						<div class="av" style="--c:var(--teal)">&lt;/&gt;</div><b>Pengembang</b>
 						<p class="mu">Dua orang, membangun website dan database</p>
 					</div>
 					<div class="tm" style="text-align:center">
-						<div class="av" style="--c:#2DB7AD">★</div><b>Marketing</b>
+						<div class="av" style="--c:var(--teal)">★</div><b>Marketing</b>
 						<p class="mu">Satu orang, mengenalkan Kawan Skill ke mahasiswa</p>
 					</div>
 				</div>
-				<p class="mu kecil" style="margin-top:12px">Kawan Skill adalah prototype untuk tugas Technopreneurship.
-				</p>
-			</section>
-
-			<section class="blk">
-				<h2>Rencana ke depan</h2>
-				<ol class="ol">
-					<li>Sekarang: prototype untuk tugas Technopreneurship, dicoba oleh peserta kelas.</li>
-					<li>Berikutnya: terhubung ke database dan akun asli, serta login dengan Google.</li>
-					<li>Lanjutan: panel admin untuk verifikasi profil dan moderasi ulasan, lalu pembayaran dan komisi
-						terintegrasi jika menjadi bisnis nyata.</li>
-				</ol>
+				<p class="mu kecil" style="margin-top:12px">Kawan Skill aktif digunakan untuk menjembatani kolaborasi dan pertukaran keahlian antar-mahasiswa.</p>
 			</section>
 		</div>
 	</main>
@@ -192,7 +203,7 @@
 					</div>
 				</div>
 			</div>
-			<p class="cp">Profil di halaman ini hanya data contoh untuk prototype.</p>
+			<p class="cp">© 2026 Kawan Skill. Platform kolaborasi &amp; jasa keahlian mahasiswa.</p>
 		</div>
 	</footer>
 

@@ -11,6 +11,8 @@ function ambilTargetId() {
 	return id;
 }
 
+const IKON_PANAH_KIRI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>';
+
 /* Mengatur target dan teks tombol kembali sesuai parameter referer 'from' */
 function aturTombolKembali() {
 	const fromPage = new URLSearchParams(window.location.search).get('from');
@@ -19,10 +21,10 @@ function aturTombolKembali() {
 
 	if (fromPage === 'beranda') {
 		tombolKembali.href = 'index.html';
-		tombolKembali.textContent = '< Kembali ke beranda';
+		tombolKembali.innerHTML = IKON_PANAH_KIRI + '<span>Kembali ke beranda</span>';
 	} else {
 		tombolKembali.href = 'katalog.html';
-		tombolKembali.textContent = '< Kembali ke katalog';
+		tombolKembali.innerHTML = IKON_PANAH_KIRI + '<span>Kembali ke katalog</span>';
 	}
 }
 
@@ -110,12 +112,12 @@ function tampilkanLoadingProfil() {
 function tampilkanErrorProfil(pesan) {
 	const fromPage = new URLSearchParams(window.location.search).get('from');
 	const hrefKembali = fromPage === 'beranda' ? 'index.html' : 'katalog.html';
-	const teksKembali = fromPage === 'beranda' ? '← Kembali ke beranda' : '← Kembali ke katalog';
+	const teksKembali = fromPage === 'beranda' ? 'Kembali ke beranda' : 'Kembali ke katalog';
 
 	const main = $('main .wrap');
 	if (main) {
 		main.innerHTML = `
-			<a class="back" href="${hrefKembali}">${teksKembali}</a>
+			<a class="back" href="${hrefKembali}">${IKON_PANAH_KIRI}<span>${teksKembali}</span></a>
 			<div class="empty" style="padding: 60px 0;">
 				<h2 style="font-size: 1.5rem; margin-bottom: 12px; color: var(--org);">Profil Tidak Ditemukan</h2>
 				<p class="mu">${pesan}</p>

@@ -3,6 +3,8 @@
 
 let idPenggunaAktif = null;
 
+const IKON_PANAH_KIRI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>';
+
 /* Mengatur tombol kembali dinamis berdasarkan parameter 'from' */
 function aturTombolKembali() {
 	const tombolKembali = $('#back-btn') || $('.back');
@@ -12,22 +14,22 @@ function aturTombolKembali() {
 
 	if (fromPage === 'beranda') {
 		tombolKembali.href = 'index.html';
-		tombolKembali.textContent = '< Kembali ke beranda';
+		tombolKembali.innerHTML = IKON_PANAH_KIRI + '<span>Kembali ke beranda</span>';
 	} else if (fromPage === 'katalog') {
 		tombolKembali.href = 'katalog.html';
-		tombolKembali.textContent = '< Kembali ke katalog';
+		tombolKembali.innerHTML = IKON_PANAH_KIRI + '<span>Kembali ke katalog</span>';
 	} else {
 		// Fallback jika dibuka langsung atau parameter kosong
 		if (window.history.length > 1) {
 			tombolKembali.href = '#';
-			tombolKembali.textContent = '< Kembali';
+			tombolKembali.innerHTML = IKON_PANAH_KIRI + '<span>Kembali</span>';
 			tombolKembali.addEventListener('click', (e) => {
 				e.preventDefault();
 				window.history.back();
 			});
 		} else {
 			tombolKembali.href = 'katalog.html';
-			tombolKembali.textContent = '< Kembali ke katalog';
+			tombolKembali.innerHTML = IKON_PANAH_KIRI + '<span>Kembali ke katalog</span>';
 		}
 	}
 }
@@ -491,7 +493,7 @@ function tampilkanDaftarLink() {
 			status.textContent = 'Sudah dipakai';
 			status.className = 'st terpakai';
 			status.style.background = 'rgba(51, 65, 85, 0.5)';
-			status.style.color = '#94a3b8';
+			status.style.color = 'var(--mu)';
 			status.style.borderColor = 'rgba(71, 85, 105, 0.4)';
 
 			// Sembunyikan atau nonaktifkan tombol Buka dan Salin

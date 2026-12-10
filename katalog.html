@@ -13,6 +13,9 @@
 	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 		rel="stylesheet">
 	<link rel="stylesheet" href="css/style.css">
+	<script>
+		(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
+	</script>
 </head>
 
 <body>
@@ -27,6 +30,15 @@
 				<a href="cara-kerja.html">Cara Kerja</a>
 				<a href="tentang.html">Tentang Kami</a>
 			</nav>
+			<button type="button" class="btn-theme" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ubah tema">
+				<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+				<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+				</svg>
+			</button>
 			<!-- Tombol kanan: tamu melihat Masuk/Daftar, pengguna login melihat Profil/Keluar (diatur js/navbar.js) -->
 			<div class="auth" id="nav-tamu">
 				<a class="btn tl" href="masuk.html">Masuk</a>
@@ -59,6 +71,16 @@
 				<a href="cara-kerja.html">Cara Kerja</a>
 				<a href="tentang.html">Tentang Kami</a>
 			</nav>
+			<button type="button" class="btn-theme-mobile" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
+				<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+				<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+				</svg>
+				<span data-theme-label>Mode Gelap</span>
+			</button>
 			<div class="mobile-nav-auth" id="mobile-nav-tamu">
 				<a class="btn tl" href="masuk.html">Masuk</a>
 				<a class="btn or" href="daftar.html">Daftar</a>
@@ -134,22 +156,7 @@
 	<!-- TEMPLATE kartu penyedia. Bagian bertanda data-isi diisi oleh JavaScript. -->
 	<template id="tpl-kartu">
 		<article class="pc" style="position: relative;">
-			<span data-isi="badge-saya" style="
-				position: absolute;
-				top: 14px;
-				right: 14px;
-				z-index: 10;
-				background: rgba(255, 143, 46, 0.15);
-				border: 1px solid rgba(255, 143, 46, 0.45);
-				color: #FF8F2E;
-				font-size: 0.72rem;
-				font-weight: 700;
-				padding: 3px 10px;
-				border-radius: 999px;
-				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-				letter-spacing: 0.02em;
-				pointer-events: none;
-			" hidden>Profil Kamu</span>
+			<span data-isi="badge-saya" class="badge-saya" hidden>Profil Kamu</span>
 
 			<div class="ph">
 				<div class="av" data-isi="avatar"></div>
@@ -193,7 +200,7 @@
 					</div>
 				</div>
 			</div>
-			<p class="cp">Profil di halaman ini hanya data contoh untuk prototype.</p>
+			<p class="cp">© 2026 Kawan Skill. Platform kolaborasi &amp; jasa keahlian mahasiswa.</p>
 		</div>
 	</footer>
 

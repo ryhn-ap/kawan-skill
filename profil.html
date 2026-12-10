@@ -11,6 +11,9 @@
 	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 		rel="stylesheet">
 	<link rel="stylesheet" href="css/style.css">
+	<script>
+		(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
+	</script>
 </head>
 
 <body>
@@ -25,6 +28,15 @@
 				<a href="cara-kerja.html">Cara Kerja</a>
 				<a href="tentang.html">Tentang Kami</a>
 			</nav>
+			<button type="button" class="btn-theme" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ubah tema">
+				<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+				<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+				</svg>
+			</button>
 			<!-- Tombol kanan: tamu melihat Masuk/Daftar, pengguna login melihat Profil/Keluar (diatur js/navbar.js) -->
 			<div class="auth" id="nav-tamu">
 				<a class="btn tl" href="masuk.html">Masuk</a>
@@ -57,6 +69,16 @@
 				<a href="cara-kerja.html">Cara Kerja</a>
 				<a href="tentang.html">Tentang Kami</a>
 			</nav>
+			<button type="button" class="btn-theme-mobile" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
+				<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+				<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+				</svg>
+				<span data-theme-label>Mode Gelap</span>
+			</button>
 			<div class="mobile-nav-auth" id="mobile-nav-tamu">
 				<a class="btn tl" href="masuk.html">Masuk</a>
 				<a class="btn or" href="daftar.html">Daftar</a>
@@ -74,13 +96,13 @@
 			<!-- Banner pratinjau jika membuka profil sendiri -->
 			<div id="banner-profil-sendiri" style="display:none; align-items:center; justify-content:space-between; gap:12px; background: rgba(45, 183, 173, 0.12); border: 1px solid rgba(45, 183, 173, 0.4); border-left: 4px solid var(--teal); border-radius: 12px; padding: 12px 18px; margin-top: 18px; color: var(--tx);">
 				<div style="display:flex; align-items:center; gap:10px;">
-					<span style="font-size:1.2rem;">👀</span>
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none; color:var(--teal);"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
 					<span>Ini adalah tampilan pratinjau profil publik kamu.</span>
 				</div>
-				<a href="profil-saya.html" class="btn tl" style="flex:none; padding:6px 14px; font-size:0.85rem;">✏️ Edit Profil</a>
+				<a href="profil-saya.html" class="btn tl" style="flex:none; padding:6px 14px; font-size:0.85rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>Edit Profil</span></a>
 			</div>
 
-			<a class="back" href="katalog.html">← Kembali ke katalog</a>
+			<a class="back" href="katalog.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Kembali ke katalog</span></a>
 			<div class="pg">
 
 				<!-- Kartu kiri: identitas, status, dan tombol aksi. Isinya diisi js/pages/profil.js -->
@@ -96,7 +118,7 @@
 					<p class="stt"><i class="dot" id="p-titik"></i>Status: <span id="p-status"></span></p>
 					<button class="btn or" id="btn-minta-tolong">Minta Tolong</button>
 					<button class="btn tl" id="btn-tukar-skill">Tukar Skill</button>
-					<a class="btn tl" id="btn-edit-profil-sendiri" href="profil-saya.html" style="text-align:center; display:none;">✏️ Edit Profil Saya</a>
+					<a class="btn tl" id="btn-edit-profil-sendiri" href="profil-saya.html" style="text-align:center; display:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>Edit Profil Saya</span></a>
 					<p class="mu" id="p-tukar-tutup" hidden>Kawan ini belum membuka tukar skill.</p>
 					<p class="mu" id="p-wa-info" style="font-size:.82rem">Nomor WhatsApp tidak ditampilkan. Kamu diarahkan ke WhatsApp
 						lewat tombol di atas.</p>
@@ -148,7 +170,7 @@
 				memproses atau menjamin pembayaran, jadi cek profil dan ulasannya dulu dan hati-hati sebelum
 				mentransfer.</div>
 			<div class="fd"><label>Pratinjau pesan</label>
-				<div class="pvm" id="mt-pratinjau" style="--c:#FF8F2E"></div>
+				<div class="pvm" id="mt-pratinjau" style="--c:var(--org)"></div>
 			</div>
 			<div class="dr">
 				<button class="btn tl" data-tutup>Batal</button>
@@ -170,7 +192,7 @@
 			<div class="fd"><label for="tk-pesan">Pesan tambahan (opsional)</label><textarea id="tk-pesan"></textarea>
 			</div>
 			<div class="fd"><label>Pratinjau pesan</label>
-				<div class="pvm" id="tk-pratinjau" style="--c:#2DB7AD"></div>
+				<div class="pvm" id="tk-pratinjau" style="--c:var(--teal)"></div>
 			</div>
 			<div class="dr">
 				<button class="btn tl" data-tutup>Batal</button>
@@ -227,7 +249,7 @@
 					</div>
 				</div>
 			</div>
-			<p class="cp">Profil di halaman ini hanya data contoh untuk prototype.</p>
+			<p class="cp">© 2026 Kawan Skill. Platform kolaborasi &amp; jasa keahlian mahasiswa.</p>
 		</div>
 	</footer>
 

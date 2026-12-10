@@ -38,8 +38,8 @@ function periksaKonfirmasiEmail() {
 	if (isConfirmedParam || (hasAccessTokenHash && isTypeSignupHash)) {
 		const toast = $('#toast');
 		if (toast) {
-			toast.style.borderColor = '#2DB7AD';
-			toast.style.color = '#2DB7AD';
+			toast.style.borderColor = 'var(--teal)';
+			toast.style.color = 'var(--teal)';
 		}
 		tampilkanToast('Email berhasil diverifikasi! Silakan masuk ke akunmu.', 4500);
 
@@ -187,8 +187,8 @@ if (formResetSandiBaru) {
 
 			const toast = $('#toast');
 			if (toast) {
-				toast.style.borderColor = '#2DB7AD';
-				toast.style.color = '#2DB7AD';
+				toast.style.borderColor = 'var(--teal)';
+				toast.style.color = 'var(--teal)';
 			}
 			tampilkanToast('Kata sandi berhasil diperbarui! Silakan masuk dengan kata sandi baru.', 5000);
 			$('#sandi-baru').value = '';

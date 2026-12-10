@@ -125,8 +125,8 @@ function tampilkanDaftar() {
 
 	if (statusSupabase === 'ERROR') {
 		wadah.innerHTML = `
-			<div style="grid-column: 1 / -1; background: var(--s1); border: 1px solid #772b2b; padding: 32px; border-radius: 16px; text-align: center;">
-				<h3 style="color: #ff6b6b; margin-bottom: 8px;">Gagal Terhubung ke Supabase</h3>
+			<div style="grid-column: 1 / -1; background: var(--s1); border: 1px solid #DC2626; padding: 32px; border-radius: 16px; text-align: center;">
+				<h3 style="color: #DC2626; margin-bottom: 8px;">Gagal Terhubung ke Supabase</h3>
 				<p class="mu">${pesanErrorSupabase || 'Periksa koneksi jaringan atau skema tabel Supabase kamu.'}</p>
 			</div>
 		`;

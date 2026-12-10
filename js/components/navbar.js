@@ -46,11 +46,52 @@ function aturNavbar() {
         mobileBtnKeluar.onclick = keluar;
     }
 
+    // Inisialisasi Pengalih Tema (Light / Dark Mode)
+    inisialisasiTema();
+
     // Inisialisasi Hamburger Menu Mobile
     inisialisasiMenuMobile();
 
     const pesanBerikutnya = ambilPesanBerikutnya(); // misalnya "Berhasil masuk"
     if (pesanBerikutnya) tampilkanToast(pesanBerikutnya);
+}
+
+function inisialisasiTema() {
+    const tombolTema = $$('[data-theme-toggle]');
+    if (tombolTema.length === 0) return;
+
+    function perbaruiTampilanTema(isDark) {
+        if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+
+        tombolTema.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(isDark));
+            btn.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+            const label = $('[data-theme-label]', btn);
+            if (label) {
+                label.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+            }
+        });
+    }
+
+    const temaSaatIni = document.documentElement.getAttribute('data-theme') === 'dark';
+    perbaruiTampilanTema(temaSaatIni);
+
+    tombolTema.forEach((btn) => {
+        btn.onclick = () => {
+            const sedangGelap = document.documentElement.getAttribute('data-theme') === 'dark';
+            const keGelap = !sedangGelap;
+            perbaruiTampilanTema(keGelap);
+            try {
+                localStorage.setItem('theme', keGelap ? 'dark' : 'light');
+            } catch (e) {
+                // Abaikan jika storage tidak tersedia
+            }
+        };
+    });
 }
 
 function inisialisasiMenuMobile() {
